@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaza Services Finder | دليل خدمات غزة</title>
+<style>
+:root{--green:#117a65;--pale:#eaf7f3;--ink:#18312d;--muted:#61736f;--line:#dbe7e3}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Segoe UI",sans-serif;background:#f5f8f7;color:var(--ink)}
+header{background:var(--green);color:#fff;padding:24px 18px}header h1{margin:0 0 8px;font-size:25px}header p{margin:0;line-height:1.7}
+main{max-width:900px;margin:auto;padding:18px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 3px 12px #173a3010}
+h2{margin:0 0 12px;font-size:21px}label{display:block;font-weight:bold;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #c7d7d1;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+button{font:inherit;border:0;border-radius:10px;padding:11px 15px;background:var(--green);color:#fff;cursor:pointer;margin:7px 4px 0 0}
+button.secondary{background:#e8f1ee;color:var(--ink)}button:focus,input:focus,select:focus,textarea:focus{outline:3px solid #92d7c3;outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.service{border:1px solid var(--line);border-radius:13px;padding:14px;background:#fff}.service h3{margin:0 0 7px}.tag{display:inline-block;background:var(--pale);color:var(--green);padding:4px 8px;border-radius:99px;font-size:13px;margin-bottom:8px}
+.muted{color:var(--muted);font-size:14px;line-height:1.7}.hidden{display:none!important}.notice{background:#fff6df;border:1px solid #f0dfaa;border-radius:10px;padding:11px;margin:10px 0;line-height:1.7}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:10px 20px 24px}
+@media(max-width:520px){.row{grid-template-columns:1fr}main{padding:12px}header h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header><h1>دليل خدمات غزة | Gaza Services Finder</h1><p>نموذج أولي تفاعلي لمساعدة المستخدمين على البحث عن الخدمات الأساسية وتصنيفها واستعراض تفاصيلها.</p></header>
+<main>
+<div class="notice"><strong>تنبيه أكاديمي:</strong> هذا نموذج أولي ببيانات توضيحية فقط. أسماء الخدمات والمناطق والحالة ليست معلومات ميدانية مؤكدة ولا ينبغي الاعتماد عليها للوصول إلى خدمات حقيقية.</div>
+<section class="panel" id="searchPanel">
+<h2>ابحث عن خدمة</h2><p class="muted">أدخل كلمة بحث أو اختر نوع الخدمة والمنطقة، ثم اضغط على «ابحث الآن».</p>
+<label for="query">كلمة البحث</label><input id="query" placeholder="مثال: مياه، عيادة، غذاء..." autocomplete="off">
+<div class="row"><div><label for="category">نوع الخدمة</label><select id="category"><option value="">كل الخدمات</option><option value="مياه">مياه</option><option value="صحة">صحة</option><option value="غذاء">غذاء</option><option value="إيواء">إيواء</option></select></div>
+<div><label for="area">المنطقة</label><select id="area"><option value="">كل المناطق</option><option value="دير البلح">دير البلح</option><option value="خانيونس">خانيونس</option><option value="غزة">غزة</option><option value="النصيرات">النصيرات</option></select></div></div>
+<button id="searchBtn" type="button">ابحث الآن</button><button class="secondary" id="resetBtn" type="button">إعادة ضبط</button>
+</section>
+<section class="panel" id="resultsPanel"><div class="row" style="align-items:center"><h2 id="resultsTitle">الخدمات المتاحة في النموذج</h2><button class="secondary" id="allBtn" type="button">عرض كل الخدمات</button></div><div id="results" class="cards"></div><p id="empty" class="hidden">لا توجد نتائج مطابقة. جرّب كلمة أخرى أو غيّر خيارات البحث.</p></section>
+<section class="panel hidden" id="detailsPanel"><h2>تفاصيل الخدمة</h2><div id="detailContent"></div><button class="secondary" id="backBtn" type="button">العودة إلى النتائج</button></section>
+<section class="panel hidden" id="reportPanel"><h2>الإبلاغ عن تحديث</h2><p class="muted">هذا نموذج توضيحي ولا يرسل البلاغ إلى جهة حقيقية.</p><label for="reportService">الخدمة</label><input id="reportService" readonly><label for="reportType">نوع التحديث</label><select id="reportType"><option>تغيير ساعات العمل</option><option>الخدمة غير متاحة حاليًا</option><option>تحديث الموقع</option><option>معلومة أخرى</option></select><label for="reportNote">التفاصيل</label><textarea id="reportNote" rows="3" placeholder="اكتب تفاصيل التحديث..."></textarea><button id="submitReport" type="button">إرسال البلاغ التجريبي</button><button class="secondary" id="cancelReport" type="button">إلغاء</button><p id="reportMessage" class="muted" role="status"></p></section>
+</main><footer>HCI Prototype · Gaza Services Finder · بيانات تجريبية لأغراض العرض الأكاديمي فقط</footer>
+<script>
+(function(){
+const services=[
+{id:1,name:"نقطة مياه تجريبية",category:"مياه",area:"النصيرات",status:"بيانات توضيحية",description:"مثال توضيحي لخدمة مياه. يجب التحقق من الموقع والتوفر ميدانيًا."},
+{id:2,name:"مركز صحي تجريبي",category:"صحة",area:"خانيونس",status:"بيانات توضيحية",description:"مثال توضيحي لخدمة صحية. ساعات العمل والتوفر غير مؤكدين."},
+{id:3,name:"نقطة توزيع غذاء تجريبية",category:"غذاء",area:"دير البلح",status:"بيانات توضيحية",description:"مثال توضيحي لنقطة توزيع. يرجى التأكد من الجهة المسؤولة قبل الذهاب."},
+{id:4,name:"مركز إيواء تجريبي",category:"إيواء",area:"غزة",status:"بيانات توضيحية",description:"مثال توضيحي لمركز إيواء. البيانات ليست معلومات ميدانية حقيقية."},
+{id:5,name:"نقطة مياه إضافية تجريبية",category:"مياه",area:"خانيونس",status:"بيانات توضيحية",description:"مثال ثانٍ لتجربة نتائج البحث والتصفية فقط."}
+];
+const $=id=>document.getElementById(id);
+let currentResults=services.slice(), currentService=null;
+function showPanel(name){["detailsPanel","reportPanel"].forEach(id=>$(id).classList.add("hidden"));if(name==="details")$("detailsPanel").classList.remove("hidden");if(name==="report")$("reportPanel").classList.remove("hidden");}
+function render(items){
+ currentResults=items; $("results").innerHTML=""; $("empty").classList.toggle("hidden",items.length>0);
+ $("resultsTitle").textContent="نتائج البحث ("+items.length+")";
+ items.forEach(s=>{const card=document.createElement("article");card.className="service";card.innerHTML='<span class="tag"></span><h3></h3><p class="muted"></p><button type="button">عرض التفاصيل</button>';card.querySelector(".tag").textContent=s.category;card.querySelector("h3").textContent=s.name;card.querySelector("p").textContent="المنطقة: "+s.area+" · "+s.status;card.querySelector("button").addEventListener("click",()=>showDetails(s));$("results").appendChild(card);});
+}
+function search(){
+ const q=$("query").value.trim().toLocaleLowerCase("ar"),cat=$("category").value,area=$("area").value;
+ const items=services.filter(s=>(!cat||s.category===cat)&&(!area||s.area===area)&&(!q||(s.name+" "+s.category+" "+s.area+" "+s.description).toLocaleLowerCase("ar").includes(q)));
+ showPanel("results");$("resultsPanel").classList.remove("hidden");render(items);$("resultsPanel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function showDetails(s){currentService=s;$("detailContent").innerHTML="";const h=document.createElement("h3");h.textContent=s.name;const p=document.createElement("p");p.textContent="نوع الخدمة: "+s.category+" | المنطقة: "+s.area;const d=document.createElement("p");d.textContent=s.description;const n=document.createElement("p");n.className="notice";n.textContent="المعلومات تجريبية وغير مؤكدة. لا تعتمد عليها للوصول إلى خدمة فعلية.";const b=document.createElement("button");b.type="button";b.textContent="الإبلاغ عن تحديث";b.addEventListener("click",()=>{showPanel("report");$("reportService").value=s.name;$("reportMessage").textContent="";$("reportPanel").scrollIntoView({behavior:"smooth",block:"start"});});$("detailContent").append(h,p,d,n,b);showPanel("details");$("detailsPanel").scrollIntoView({behavior:"smooth",block:"start"});}
+$("searchBtn").addEventListener("click",search);$("query").addEventListener("keydown",e=>{if(e.key==="Enter")search();});
+$("resetBtn").addEventListener("click",()=>{$("query").value="";$("category").value="";$("area").value="";render(services);$("resultsTitle").textContent="الخدمات المتاحة في النموذج";showPanel("results");});
+$("allBtn").addEventListener("click",()=>{render(services);showPanel("results");$("resultsPanel").scrollIntoView({behavior:"smooth",block:"start"});});
+$("backBtn").addEventListener("click",()=>{showPanel("results");$("resultsPanel").scrollIntoView({behavior:"smooth",block:"start"});});
+$("cancelReport").addEventListener("click",()=>{showPanel("details");});
+$("submitReport").addEventListener("click",()=>{const note=$("reportNote").value.trim();$("reportMessage").textContent=note?"تم تسجيل الإجراء داخل النموذج التجريبي فقط؛ لم يتم إرسال البلاغ إلى جهة حقيقية.":"اكتب تفاصيل التحديث أولًا.";});
+render(services);
+})();
+</script>
+</body></html>
